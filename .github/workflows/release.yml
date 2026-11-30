@@ -57,7 +57,7 @@ jobs:
               echo
               echo "**Full Changelog**: https://github.com/${GITHUB_REPOSITORY}/compare/${PREV}...${VERSION}"
               echo
-              echo "**npm diff**: https://npmfs.com/compare/react-native-confirmation-code-field/${PREV}/${VERSION}"
+              echo "**NPM Diff**: [${PREV}...${VERSION}](https://npmfs.com/compare/$(node -p "require('./package.json').name")/${PREV}/${VERSION}/)"
             } >> notes.md
           fi
 
