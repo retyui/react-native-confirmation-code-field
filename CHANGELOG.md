@@ -2,24 +2,32 @@
 
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## 9.0.2
+
+### Patch Changes
+
+- [#264](https://github.com/retyui/react-native-confirmation-code-field/pull/264) [`871e28f`](https://github.com/retyui/react-native-confirmation-code-field/commit/871e28f60235476587c18930e18eb7957cddba0b) Thanks [@retyui](https://github.com/retyui)! - `MaskSymbol` now masks every earlier symbol at once when several are entered in one change (paste or SMS one-time-code autofill). Before, only the second-to-last symbol was masked, so the others stayed visible until the `delay` ran out. `isLastFilledCell(value, index)` now returns `true` for every filled cell before the last one.
+
 # 9.0.1
 
 Fixes:
+
 - `MaskSymbol` showed a symbol again after it was masked early, when the next symbol was typed within `delay` ([#261](https://github.com/retyui/react-native-confirmation-code-field/pull/261))
 - Mask example called `isLastFilledCell` with wrong arguments, so early masking never worked there
 
 # 9.0.0
 
 🚨 **BREAKING CHANGES:**
+
 - React 19 **required**
 - Remove deprecated `StyleSheet.absoluteFillObject`
 
 Other:
+
 - Eslint flat config
 - Example app was updated to RN `0.84.x`
 - Update `devDependencies`
 - Yarn `4.13.0`
-
 
 ## 8.0.0
 
@@ -27,7 +35,6 @@ Other:
 - add `.web` extension for platform specific code (reduce a bundle size)
 - No anonymous functions (better debugging)
 - update an example app [examples/DemoCodeField](examples/DemoCodeField)
-
 
 ## 7.6.0
 
@@ -37,10 +44,9 @@ Other:
 
 - Fix typescript error `Type Error: 'Cursor' cannot be used as a JSX component`
 
-
 ## 7.4.0
 
-- Add  `autoComplete` prop by default, for `CodeField` component [#239](https://github.com/retyui/react-native-confirmation-code-field/pull/239)
+- Add `autoComplete` prop by default, for `CodeField` component [#239](https://github.com/retyui/react-native-confirmation-code-field/pull/239)
 
 ## 7.3.2
 
