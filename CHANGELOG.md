@@ -2,6 +2,12 @@
 
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## 9.0.3
+
+### Patch Changes
+
+- [#265](https://github.com/retyui/react-native-confirmation-code-field/pull/265) [`ea70679`](https://github.com/retyui/react-native-confirmation-code-field/commit/ea706798b9f99766439e6b7ae45f3fc531461d6c) Thanks [@retyui](https://github.com/retyui)! - `useBlurOnFulfill` now also blurs when the value is longer than `cellCount`, for example after `cellCount` is lowered while a longer code is entered. Before, it blurred only when the length matched exactly.
+
 ## 9.0.2
 
 ### Patch Changes
