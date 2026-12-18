@@ -9,14 +9,14 @@ const findIndex = (x: number, y: number, list: Layout[]): number =>
 export interface Params {
   setValue(text: string): void;
   value?: string;
+  cellCount?: number;
 }
 
 export const useClearByFocusCellCommon = (params: Params) => {
   'use memo';
 
   const paramsRef = useRef<Params>(params);
-  // Layouts are never removed: if `cellCount` decreases, removed cells keep their old
-  // positions here, so a press at that spot can still trim the value
+  // Layouts are never removed: past `cellCount` they are ignored
   const cellsLayouts = useRef<Layout[]>([]);
   const callbackRef = useRef<((event: LayoutChangeEvent) => void)[]>([]);
 
@@ -25,7 +25,11 @@ export const useClearByFocusCellCommon = (params: Params) => {
   }, [params]);
 
   const clearCodeByCoords = useCallback((x: number, y: number): void => {
-    const index = findIndex(x, y, cellsLayouts.current);
+    const index = findIndex(
+      x,
+      y,
+      cellsLayouts.current.slice(0, paramsRef.current.cellCount),
+    );
     if (index !== -1) {
       paramsRef.current.setValue(
         (paramsRef.current.value || '').slice(0, index),

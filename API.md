@@ -13,7 +13,7 @@
       - [`textInputStyle?: StyleProp<TextStyle>`](#textinputstyle-styleproptextstyle)
     - [`<Cursor/>`](#cursor)
   - [Hooks](#hooks)
-    - [`useClearByFocusCell({value?: string, setValue: (text: string) => void})`](#useclearbyfocuscellvalue-string-setvalue-text-string--void)
+    - [`useClearByFocusCell({value?: string, setValue: (text: string) => void, cellCount?: number})`](#useclearbyfocuscellvalue-string-setvalue-text-string--void-cellcount-number)
     - [`useBlurOnFulfill({value?: string, cellCount: number}): Ref<TextInput>`](#usebluronfulfillvalue-string-cellcount-number-reftextinput)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -92,7 +92,7 @@ import {Cursor} from 'react-native-confirmation-code-field';
 
 ## Hooks
 
-### `useClearByFocusCell({value?: string, setValue: (text: string) => void})`
+### `useClearByFocusCell({value?: string, setValue: (text: string) => void, cellCount?: number})`
 
 Simple hook that add functionality that trim value by pressed cell
 
@@ -100,6 +100,8 @@ After invoke this hook wil return array with two values `[props,getCellOnLayout]
 
 - `props` - an object that you should spreed to `<CodeField/>`
 - `getCellOnLayout(index: number): Function` - helper method that returns `onLayout` handler
+
+Pass `cellCount` (the same value as `<CodeField cellCount/>`) if it can decrease, so a press where a removed cell used to be is ignored.
 
 ⚠️ ⚠️ ⚠️ If you need to style only one borderX (example `borderBottom`) you need to know about React Native issue with [border styles for `<Text/>` on iOS](https://github.com/facebook/react-native/issues/23537).
 

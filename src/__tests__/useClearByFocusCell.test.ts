@@ -151,3 +151,33 @@ it('should adapt a Web click event to ReactNative press event', () => {
 
   expect(setValue).toHaveBeenCalledWith('123');
 });
+
+it('should ignore layouts of cells past cellCount', () => {
+  const setValue = jest.fn();
+  const value = '123456';
+  const size = 100;
+
+  const {result} = renderHook(() =>
+    useClearByFocusCell({
+      setValue,
+      value,
+      cellCount: 4,
+    }),
+  );
+
+  const [props, getCellOnLayoutHandler] = result.current;
+
+  // 6 cells were laid out before `cellCount` was lowered to 4
+  initLayouts({size, count: 6, getCellOnLayoutHandler});
+
+  /*
+   * [1] [2] [3] [4] (5) (6)
+   * ----------------^^^ press location `index:4`
+   */
+  props.onPressOut({
+    // @ts-expect-error - mock of nativeEvent
+    nativeEvent: callPosition({size, index: 4}),
+  });
+
+  expect(setValue).toHaveBeenCalledTimes(0);
+});
