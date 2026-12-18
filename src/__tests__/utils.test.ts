@@ -2,6 +2,8 @@ import {getSymbols, isLastFilledCell} from '../utils';
 
 describe('isLastFilledCell', () => {
   it('should work properly', () => {
+    expect(isLastFilledCell('123', 0)).toBe(true);
+
     expect(isLastFilledCell('123', 1)).toBe(true);
 
     expect(isLastFilledCell('123', 2)).toBe(false);

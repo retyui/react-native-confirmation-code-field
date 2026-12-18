@@ -1,7 +1,7 @@
 export const isLastFilledCell = (
   value: string | null | undefined,
   index: number,
-): boolean => value != null && value.length - 2 === index;
+): boolean => value != null && index < value.length - 1;
 
 export const getSymbols = (codeValue: string, codeLength: number): string[] => {
   const symbols = new Array<string>(codeLength);
