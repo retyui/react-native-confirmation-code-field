@@ -172,7 +172,7 @@ You should pass two params:
 
 Returned value will be a TextInput ref that you should pass to `<CodeField/>` component.
 
-And when a value length would equal cellCount will be called `.blur()` method.
+And when a value length reaches cellCount will be called `.blur()` method.
 
 It work perfectly with `useClearByFocusCell` hook.
 

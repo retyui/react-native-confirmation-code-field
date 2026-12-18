@@ -51,3 +51,27 @@ it('should not throw an error when ref null and value length equal cellCount', (
     rerender({});
   }).not.toThrow();
 });
+
+it('should invoke blur method of ref when cellCount drops below value length', () => {
+  const blur = jest.fn();
+  let cellCount = 4;
+  const value = '123';
+
+  const {result, rerender} = renderHook(() =>
+    useBlurOnFulfill({
+      value,
+      get cellCount() {
+        return cellCount;
+      },
+    }),
+  );
+
+  // @ts-expect-error - like text input
+  result.current.current = {blur};
+
+  cellCount = 2;
+
+  rerender({});
+
+  expect(blur).toHaveBeenCalledTimes(1);
+});

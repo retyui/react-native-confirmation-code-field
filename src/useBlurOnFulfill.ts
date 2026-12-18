@@ -15,7 +15,7 @@ export const useBlurOnFulfill = <TInput extends TextInput>({
   const ref = useRef<TInput | null>(null);
 
   useEffect(() => {
-    if (value?.length === cellCount) {
+    if (value != null && value.length >= cellCount) {
       ref.current?.blur();
     }
   }, [value, cellCount]);
