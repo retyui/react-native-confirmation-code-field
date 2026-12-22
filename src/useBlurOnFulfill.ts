@@ -1,4 +1,4 @@
-import type {RefObject} from 'react';
+import type {ComponentRef, RefObject} from 'react';
 import {useEffect, useRef} from 'react';
 import type {TextInput} from 'react-native';
 
@@ -7,7 +7,9 @@ interface Options {
   cellCount: number;
 }
 
-export const useBlurOnFulfill = <TInput extends TextInput>({
+export const useBlurOnFulfill = <
+  TInput extends ComponentRef<typeof TextInput>,
+>({
   value,
   cellCount,
 }: Options): RefObject<TInput | null> => {

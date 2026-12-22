@@ -1,5 +1,6 @@
 import {
   ComponentPropsWithoutRef,
+  ComponentRef,
   ComponentType,
   ElementType,
   FC,
@@ -32,7 +33,7 @@ export interface Props extends Omit<TextInputProps, 'style'> {
   rootStyle?: ViewProps['style'];
   textInputStyle?: StyleProp<TextStyle>;
   cellCount?: number;
-  ref?: Ref<TextInput>;
+  ref?: Ref<ComponentRef<typeof TextInput>>;
 }
 
 // Based on: https://github.com/mui/material-ui/blob/c3d02722da19e3bcb9b97eb640c21475fecd501c/packages/mui-material/src/OverridableComponent/index.ts#L10
